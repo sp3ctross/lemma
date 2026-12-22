@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 345" fill="none" stroke="#194ace" stroke-width="1.2">
+ <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" stroke="#a7bfef" stroke-width=".7"/></pattern><pattern id="hatch" width="5.4" height="5.4" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M0 0V6" stroke-width="2"/></pattern></defs>
+ <rect x="46" y="46" width="443" height="245" fill="url(#grid)" stroke="none"/>
+ <path d="M29 169H511l-11-4m11 4-11 4M88 305V20l-4 11m4-11 4 11" stroke="#182435" stroke-width="1.8"/>
+ <path d="M88 169C128 100 149 65 198 65S268 100 308 169Z" fill="#e4efff"/><path d="M88 169C128 100 149 65 198 65S268 100 308 169Z" fill="url(#hatch)"/>
+ <path d="M35 249Q64 213 88 169C128 100 149 65 198 65S268 100 308 169 369 273 418 273Q465 273 500 218" stroke-width="4.7"/>
+ <path d="M88 65H198V169M418 169V273H88" stroke-dasharray="5 5"/><g fill="#194ace"><circle cx="198" cy="65" r="5"/><circle cx="308" cy="169" r="5"/><circle cx="418" cy="273" r="5"/></g>
+ <g fill="#142249" stroke="none" font-size="24" font-family="Georgia,serif" font-style="italic"><text x="68" y="193">0</text><text x="302" y="198">π</text><text x="64" y="74">1</text><text x="480" y="155">x</text><text x="61" y="34">y</text><text x="280" y="64" fill="#194ace">y = sin x</text></g>
+</svg>

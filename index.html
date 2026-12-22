@@ -2,413 +2,150 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lemma — Local-First Study App for STEM Students</title>
-  <meta name="description" content="Free, local-first Windows study app for STEM students: turn lecture PDFs into Incremental Reading + FSRS-6 math and code flashcards. No subscription, no account, open SQLite.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%22250%22%20height%3D%22250%22%20rx%3D%2224%22%20fill%3D%22%230B1324%22%20stroke%3D%22%231E3252%22%20stroke-width%3D%226%22%2F%3E%3Cpath%20d%3D%22M%2034%2030%20L%20222%2030%20L%20222%2064%20L%2064%2064%20A%2064%2064%200%200%201%20128%20128%20A%2064%2064%200%200%201%2064%20192%20L%20222%20192%20L%20222%20226%20L%2034%20226%20L%2034%20156%20L%2064%20156%20A%2028%2028%200%200%200%2092%20128%20A%2028%2028%200%200%200%2064%20100%20L%2034%20100%20Z%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%22186%22%20cy%3D%22128%22%20r%3D%2230%22%20fill%3D%22%2338BDF8%22%2F%3E%3C%2Fsvg%3E">
-  <style>
-    :root {
-      --bg: #070d19;
-      --surface: #0b1324;
-      --surface-2: #101b33;
-      --border: #1e3252;
-      --fg: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #7dd3fc;
-      --warn-bg: rgba(245, 158, 11, 0.08);
-      --warn-border: rgba(245, 158, 11, 0.32);
-      --warn-fg: #fde68a;
-    }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: radial-gradient(900px 500px at 50% -120px, rgba(56, 189, 248, 0.14), transparent 70%), var(--bg);
-      color: var(--fg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 22px 0;
-      border-bottom: 1px solid rgba(30, 50, 82, 0.65);
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--fg);
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: -0.02em;
-    }
-    .brand:hover { text-decoration: none; }
-    .badge {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      background: rgba(56, 189, 248, 0.1);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    nav { display: flex; gap: 18px; font-size: 14px; }
-    nav a { color: var(--muted); }
-    nav a:hover { color: var(--fg); text-decoration: none; }
-
-    .hero {
-      padding: 64px 0 40px;
-      text-align: center;
-    }
-    h1 {
-      font-size: clamp(32px, 5vw, 52px);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin: 0 auto 18px;
-      max-width: 780px;
-    }
-    .lead {
-      font-size: clamp(16px, 2vw, 19px);
-      color: var(--muted);
-      max-width: 650px;
-      margin: 0 auto 30px;
-    }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 24px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--fg);
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
-    }
-    .btn:hover { background: var(--surface-2); text-decoration: none; }
-    .btn-primary {
-      background: var(--accent);
-      color: #04101f;
-      border-color: var(--accent);
-    }
-    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    .meta {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 8px 0 10px;
-    }
-    .sha-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      max-width: 100%;
-      padding: 6px 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 11.5px;
-      color: var(--muted);
-      overflow-x: auto;
-    }
-    .sha-copy {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--fg);
-      font-size: 11px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .sha-copy:hover { border-color: var(--accent); color: var(--accent); }
-    .smartscreen {
-      max-width: 660px;
-      margin: 16px auto 0;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: var(--warn-fg);
-      font-size: 13px;
-      text-align: left;
-    }
-
-    .demo-frame {
-      margin: 38px auto 0;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-    .demo-placeholder {
-      padding: 28px;
-      text-align: center;
-      max-width: 540px;
-    }
-    .demo-placeholder code {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 13px;
-      color: var(--accent);
-    }
-    .kbd-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 16px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .kbd-strip span {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
-    section { padding: 48px 0; }
-    h2 {
-      font-size: 24px;
-      letter-spacing: -0.02em;
-      margin: 0 0 18px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px;
-    }
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 16.5px;
-      letter-spacing: -0.01em;
-    }
-    .card p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .split {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-    }
-    .card ul {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-    .card li { margin-bottom: 6px; }
-    .waitlist-card {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(11, 19, 36, 0.95));
-      border-color: rgba(56, 189, 248, 0.32);
-    }
-    .waitlist-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    footer {
-      padding: 28px 0 42px;
-      border-top: 1px solid rgba(30, 50, 82, 0.65);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-  </style>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf8f1">
+  <title>Lemma — Remember what you read.</title>
+  <meta name="description" content="Read PDFs, make flashcards and review with spaced repetition in one Windows app. Built for math, science and engineering. Free beta, no account needed.">
+  <link rel="canonical" href="https://sp3ctross.github.io/lemma/">
+  <meta property="og:title" content="Lemma — Remember what you read.">
+  <meta property="og:description" content="From a highlighted passage to a flashcard. Read, write and review in one place, even offline.">
+  <meta property="og:image" content="https://sp3ctross.github.io/lemma/assets/share.jpg">
+  <meta property="og:image:alt" content="Lemma. Remember what you read. A blue ink drawing of a torus on ivory paper.">
+  <meta property="og:url" content="https://sp3ctross.github.io/lemma/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/lemma.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/text.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/italic.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/sans.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="paper.css">
+  <script src="study.js" defer></script>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="#">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="28" height="28" aria-hidden="true">
-          <rect x="3" y="3" width="250" height="250" rx="24" fill="#0B1324" stroke="#1E3252" stroke-width="6"/>
-          <path d="M 34 30 L 222 30 L 222 64 L 64 64 A 64 64 0 0 1 128 128 A 64 64 0 0 1 64 192 L 222 192 L 222 226 L 34 226 L 34 156 L 64 156 A 28 28 0 0 0 92 128 A 28 28 0 0 0 64 100 L 34 100 Z" fill="#F8FAFC"/>
-          <circle cx="186" cy="128" r="30" fill="#38BDF8"/>
-        </svg>
-        <span>Lemma</span>
-        <span class="badge">v0.1.0-beta.1</span>
-      </a>
-      <nav>
-        <a href="#features">Features</a>
-        <a href="#limits">Limitations</a>
-        <a href="#waitlist">Mac / Linux</a>
-        <a href="https://github.com/sp3ctross/lemma/releases">Releases</a>
-        <a href="https://github.com/sp3ctross/lemma/issues">Feedback</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="hero">
-        <h1>Turn lecture PDFs into lasting STEM mastery.</h1>
-        <p class="lead">
-          Free, local-first Windows study app for Engineering, Math, Physics, and CS students.
-          Incremental Reading + <strong>FSRS-6</strong> + offline LaTeX/MathML &amp; code cards.
-          No subscription, no account, open SQLite.
-        </p>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/sp3ctross/lemma/releases/download/v0.1.0-beta.1/Lemma_Windows_GlobalBeta_v0.1.0-beta.1.zip">
-            Download for Windows (.zip)
-          </a>
-          <a class="btn" href="#waitlist">On Mac or Linux? Join waitlist</a>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2 2h9.2v9.2H2zm10.8 0H22v9.2h-9.2zM2 12.8h9.2V22H2zm10.8 0H22V22h-9.2z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke-width="1"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4.4-4-9a7 7 0 0 1 14 0c0 4.6-4 5-4 9ZM10 20h4m-3 2.5h2M9 8a3 3 0 0 1 3-3"/></symbol>
+    <symbol id="card" viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="13" rx="2"/><path d="M6 4h13q3 0 3 3v9M7 12h8M7 15.5h5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-6 6M10 20H4v-6m0 6 6-6"/></symbol>
+  </svg>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="wrap masthead">
+    <a class="brand" href="#top" aria-label="Lemma home"><img src="assets/lemma.svg" width="34" height="34" alt="">Lemma</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a class="github" href="https://github.com/sp3ctross/lemma">GitHub <svg class="icon"><use href="#out"/></svg></a>
+    </nav>
+    <a class="button small" href="#get" data-download>Download <svg class="icon"><use href="#download"/></svg></a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="copy">
+        <h1 id="title">Remember<br>what you <em>read.<svg class="underline" aria-hidden="true" viewBox="0 0 187 22" fill="currentColor"><path d="M1 16Q56 1 121 4T184 13Q128 6 71 11L28 16Q-8 21 1 16Z"/><path d="M42 18Q103 6 172 14Q104 11 48 20Z"/></svg></em></h1>
+        <p class="intro">Turn highlights from your PDFs and notes into flashcards. Review with spaced repetition and get a hint from the AI Tutor when you’re stuck.</p>
+        <div class="actions">
+          <a class="button" href="#get" data-download><svg class="icon"><use href="#windows"/></svg>Download for Windows</a>
+          <a class="watch" href="assets/lemma.mp4" data-watch><svg class="icon"><use href="#play"/></svg>Watch demo <span>0:18</span></a>
         </div>
-
-        <p class="meta">Windows 10/11 (portable, no installer required) &middot; 72.7 MB &middot; Includes a 3-minute STEM starter collection</p>
-
-        <div>
-          <div class="sha-box">
-            <span>SHA-256: <strong id="sha-val">7f343fcc32b33bf56d2a13ec11b606ce1d39c67dabb979ba175c0312bf967895</strong></span>
-            <button type="button" class="sha-copy" id="sha-btn">Copy</button>
-          </div>
-        </div>
-
-        <p class="smartscreen">
-          <strong>SmartScreen note:</strong> Lemma is currently <strong>unsigned</strong> during beta, so Windows may display
-          <em>"Windows protected your PC"</em> on first run (click <em>More info &rarr; Run anyway</em> after verifying the SHA-256 above).
-          A signed / Microsoft Store (MSIX) build will follow once the beta validates real retention.
-        </p>
-
-        <div class="demo-frame" aria-label="15-second workflow preview">
-          <!-- Replace this placeholder with your recorded 15s clip:
-          <video src="assets/demo.mp4" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;"></video>
-          -->
-          <div class="demo-placeholder">
-            <h3 style="margin:0 0 8px;">3-Step Desk Workflow</h3>
-            <p style="margin:0;color:var(--muted);font-size:14.5px;">
-              Open a dense lecture PDF or textbook &rarr; press <code>Alt+X</code> to extract a passage or
-              <code>Alt+Z</code> to create a cloze card &rarr; press <code>Ctrl+L</code> to review with FSRS-6
-              and offline MathML.
-            </p>
-            <div class="kbd-strip">
-              <span><code>Ctrl+Alt+B</code> PDF / EPUB</span>
-              <span><code>Alt+X</code> Extract</span>
-              <span><code>Alt+Z</code> Cloze</span>
-              <span><code>Ctrl+L</code> Review</span>
-              <span><code>F6</code> FSRS Metrics</span>
+        <p class="fine">Free beta <b>·</b> Windows 10 &amp; 11 <b>·</b> No account needed</p>
+      </div>
+      <div class="plate">
+        <div class="deck" role="region" aria-label="Try three sample flashcards. Again repeats the same card; any other grade advances this preview.">
+          <article class="sheet" id="sample">
+            <header>
+              <span class="subject"><svg class="icon"><use href="#card"/></svg><span id="subject">Geometry</span></span>
+              <div class="pager">
+                <button type="button" aria-label="Previous card" id="prev"><svg class="icon"><use href="#next"/></svg></button>
+                <span id="counter" aria-live="polite">1 / 3</span>
+                <button type="button" aria-label="Next card" id="next-card"><svg class="icon"><use href="#next"/></svg></button>
+              </div>
+            </header>
+            <div class="card-body" aria-live="polite" aria-atomic="true">
+              <h2 id="prompt">What is the surface area of this torus?</h2>
+              <div class="illustration">
+                <img src="assets/torus.webp" id="diagram" width="680" height="510" fetchpriority="high" alt="Torus with major radius R and tube radius r">
+                <div hidden id="hint-box"><div><svg class="icon"><use href="#bulb"/></svg>AI Tutor <span>Example hint</span></div><p id="hint-text"></p></div>
+              </div>
+              <div id="answer" hidden></div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="features">
-        <h2>Built for desk study, not memorizing trivia on a bus</h2>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Incremental Reading + PDFium</h3>
-            <p>
-              Read heavy PDFs, EPUBs, and Markdown files side-by-side without copying across three apps.
-              Extract key passages with <code>Alt+X</code> and create clozes with <code>Alt+Z</code> directly in context.
-            </p>
-          </div>
-          <div class="card">
-            <h3>FSRS-6 + Offline Math &amp; Code</h3>
-            <p>
-              4-grade spaced repetition (Again / Hard / Good / Easy) tuned with FSRS-6.
-              Inline and display LaTeX render offline as native MathML, alongside syntax-highlighted code blocks,
-              chain proof clozes, and a built-in coding workbench.
-            </p>
-          </div>
-          <div class="card">
-            <h3>Zero Lock-In &amp; Optional AI</h3>
-            <p>
-              Every collection is a single local SQLite file (<code>.lemma/collection.db</code>) with zero telemetry.
-              Import <code>.apkg</code> / <code>.ipynb</code> / Obsidian folders, and export anytime to
-              <strong>Anki (.tsv)</strong> or <strong>Markdown (.md)</strong>. AI tutor is 100% opt-in (BYOK, zero-spoiler).
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="limits">
-        <div class="split">
-          <div class="card">
-            <h3>What is <em>not</em> in v0.1 beta</h3>
-            <ul>
-              <li><strong>Windows-only:</strong> macOS and Linux are not packaged yet.</li>
-              <li><strong>No mobile app or cloud sync:</strong> designed around local desktop folders and big PDFs.</li>
-              <li><strong>Unsigned binary:</strong> SmartScreen warning appears until MSIX / code signing is added.</li>
-              <li><strong>Bring-your-own-key AI:</strong> no bundled AI credits; use your own API key (or leave AI off).</li>
-            </ul>
-          </div>
-
-          <div class="card waitlist-card" id="waitlist">
-            <h3>On macOS or Linux?</h3>
-            <p>
-              I'm tracking cross-platform demand before investing in macOS/Linux builds.
-              Leave your platform below (takes 10 seconds) and I'll ping you only when a build is ready.
-            </p>
-            <div class="waitlist-actions">
-              <!-- Replace WAITLIST_FORM_URL below with your Tally / Google Form / Formspree link -->
-              <a class="btn btn-primary" id="waitlist-btn" href="https://github.com/sp3ctross/lemma/issues/new?title=Mac%2FLinux+waitlist&body=Platform%3A+macOS+%2F+Linux%0AMajor%2FField%3A+">
-                Request Mac / Linux build
-              </a>
-              <a class="btn" href="https://github.com/sp3ctross/lemma/issues">Report a bug / feedback</a>
+            <div class="card-actions">
+              <button id="hint" type="button" title="Preview a sample tutor hint" aria-expanded="false" aria-controls="hint-box"><svg class="icon"><use href="#bulb"/></svg><span>AI hint</span></button>
+              <button id="show" type="button" aria-controls="answer">Show answer <kbd>Space</kbd></button>
+              <div id="grades" hidden role="group" aria-label="How easy was that? Rate to continue.">
+                <button type="button">Again</button><button type="button">Hard</button><button type="button">Good</button><button type="button">Easy</button>
+              </div>
             </div>
-          </div>
+            <noscript><p>Surface area: 4π²Rr. Enable JavaScript to try the deck.</p></noscript>
+          </article>
+          <div class="margin-note" aria-hidden="true"><span>Try it!</span><svg viewBox="0 0 98 55"><path d="M3 40c26 12 52 9 60-10 10-26-20-21-8 1C62 43 86 30 93 4M78 13 94 2l1 17"/></svg></div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <footer>
-      <span>Lemma &middot; Free public beta &middot; Local-first SQLite</span>
-      <span>
-        <a href="https://github.com/sp3ctross/lemma/releases">All releases</a> &middot;
-        <a href="https://github.com/sp3ctross/lemma">GitHub</a> &middot;
-        <a href="https://raw.githubusercontent.com/sp3ctross/lemma/main/latest.json">latest.json</a>
-      </span>
-    </footer>
-  </div>
-  <script>
-    (function () {
-      var btn = document.getElementById("sha-btn");
-      var val = document.getElementById("sha-val");
-      if (btn && val && navigator.clipboard) {
-        btn.addEventListener("click", function () {
-          navigator.clipboard.writeText(val.textContent.trim()).then(function () {
-            btn.textContent = "Copied";
-            setTimeout(function () { btn.textContent = "Copy"; }, 1600);
-          }).catch(function () {});
-        });
-      }
-    })();
-  </script>
+    <ul class="wrap traits" aria-label="Study tools">
+      <li><svg viewBox="0 0 48 42" aria-hidden="true"><path d="M23 10Q16 4 5 6L7 32q8-2 16 4 8-6 18-5l2-26q-12-1-20 5v26M5 9l-3 1 2 26q11-2 19 2 8-4 21-3l2-26-3-1M10 12l8 2m-8 3 8 2m-7 3 5 1M28 14l10-3m-10 9 9-3m-9 8 6-2"/></svg>PDF &amp; EPUB reader</li>
+      <li><svg viewBox="0 0 48 42" aria-hidden="true"><path d="M9 28 2 17 29 2l6 10M9 21l-2-9 29-6 3 10M12 15l31 2-2 22-31-3z"/><path d="m18 25 4-1 3 7 5-11 8 1m-7 4 4 4m-4 0 4-4"/></svg>Math &amp; code cards</li>
+      <li><svg viewBox="0 0 48 42" aria-hidden="true"><path d="M3 3v34h43M4 8q1 20 11 23V8q2 18 13 20V8q6 14 17 15"/><path d="M3 8h42M15 31v5m13-8v8" stroke-dasharray="2 4"/><circle cx="15" cy="8" r="2"/><circle cx="28" cy="8" r="2"/></svg>FSRS-6 scheduling</li>
+      <li><svg viewBox="0 0 48 42" aria-hidden="true"><path d="M9 17Q8 6 17 4q10-3 13 6l2 4m-17 2q-2-7 4-7 5-1 7 6M6 19l31-6 4 22-31 5zM37 13l4 2 4 20-4 1m-30 1 4-6m0 6 2-3"/><path d="M24 28c-4 0-4-6-1-6 4-1 5 4 1 6l1 3"/></svg>Offline by default</li>
+    </ul>
+
+    <section id="how" class="wrap tour" aria-labelledby="how-title">
+      <div class="section-title">
+        <h2 id="how-title">From page to <em>practice.</em></h2>
+        <a class="watch" data-watch href="assets/lemma.mp4"><svg class="icon"><use href="#play"/></svg>Watch demo <span>0:18</span></a>
+      </div>
+      <div class="tour-layout">
+        <div class="steps" role="group" aria-label="Select a step to see it in the app">
+          <button type="button" aria-pressed="true" data-view="reading"><span>01</span><strong>Read</strong><small>Pick a passage from a textbook or a term in an equation. Keep the rest of the page for context.</small></button>
+          <button type="button" aria-pressed="false" data-view="question"><span>02</span><strong>Make a card</strong><small>Press <kbd>Alt</kbd> + <kbd>Z</kbd> to hide a selection. Add a diagram or a question in your own words.</small></button>
+          <button type="button" aria-pressed="false" data-view="tutor"><span>03</span><strong>AI Tutor</strong><small>Stuck? Ask for a hint. Lemma withholds the saved answer until you reveal it. Optional, with your own AI provider.</small></button>
+          <button type="button" aria-pressed="false" data-view="answer"><span>04</span><strong>Review</strong><small>Reveal the answer with <kbd>Space</kbd>. Rate your recall so FSRS-6 can schedule your next review.</small></button>
+        </div>
+        <figure>
+          <button type="button" id="zoom" aria-label="Enlarge app screenshot"><img id="screen" src="assets/reading.webp" alt="Geometry reading note with the surface area formula highlighted in Lemma" loading="lazy" width="1800" height="1040"><svg class="icon"><use href="#expand"/></svg></button>
+          <figcaption><span id="legend" aria-live="polite">Fig. 1 &nbsp; Reading</span> <span>Lemma for Windows · Paper theme</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap faq" id="faq" aria-labelledby="faq-title">
+      <div><h2 id="faq-title">Questions?</h2><a class="text-link" href="https://github.com/sp3ctross/lemma/issues">Ask on GitHub <svg class="icon"><use href="#out"/></svg></a></div>
+      <div>
+        <details><summary>Is Lemma free?</summary><p>Yes, the Windows beta is free. No subscription, signup or credit card. It includes a short starter collection so you can try a review before adding your own notes.</p></details>
+        <details><summary>Can I use my Anki decks?</summary><p>Import an Anki deck (.apkg) or start with your own PDF, EPUB or Markdown files. You can also export notes and cards as Markdown or Anki-compatible TSV. A TSV export is not a backup of your review history.</p></details>
+        <details><summary>Does it work offline?</summary><p>Reading, flashcards, math rendering and scheduling work offline. Your collections live in local folders with a SQLite database and media. Back up the whole folder with the app closed. There’s no automatic cloud sync in this beta.</p></details>
+        <details><summary>Do I need an AI subscription?</summary><p>No. If you choose to use the optional AI tutor, you can connect your own provider. Prompts and study material you share may be sent to that provider, and its pricing applies.</p></details>
+        <details id="waitlist"><summary>What about Mac, Linux or mobile?</summary><p>Right now Lemma runs on Windows 10 and 11. There’s no mobile build yet. <!-- WAITLIST_FORM_URL: optional private form; GitHub Issues is public. --><a href="https://github.com/sp3ctross/lemma/issues/new?title=Mac%2FLinux+waitlist&amp;body=Platform%3A+macOS+%2F+Linux%0AMajor%2FField%3A+">Request a Mac or Linux version</a> on GitHub. Requests are public, so please don’t post your email.</p></details>
+      </div>
+    </section>
+
+    <section class="wrap get" id="get" aria-labelledby="get-title">
+      <div><h2 id="get-title">Start with <em>one page.</em></h2><p>Free Windows beta <b>·</b> Portable ZIP <b>·</b> 72.7 MiB</p></div>
+      <a class="button" data-download href="https://github.com/sp3ctross/lemma/releases/download/v0.1.0-beta.1/Lemma_Windows_GlobalBeta_v0.1.0-beta.1.zip"><svg class="icon"><use href="#windows"/></svg>Download for Windows</a>
+      <noscript>Unsigned beta. Check the checksum in the <a href="https://github.com/sp3ctross/lemma/releases/tag/v0.1.0-beta.1">release notes</a> before opening.</noscript>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#top"><img src="assets/lemma.svg" alt="" width="26" height="26">Lemma</a><a href="https://github.com/sp3ctross/lemma/releases/tag/v0.1.0-beta.1">Release notes</a><a href="https://github.com/sp3ctross/lemma/issues">Feedback</a><a href="assets/fonts.txt">Font licenses</a><a href="#top">Back to top ↑</a></footer>
+
+  <dialog id="download-box" aria-labelledby="dl-title">
+    <button type="button" class="dismiss" aria-label="Close"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="dl-title">Lemma for Windows</h2>
+    <p>v0.1.0-beta.1 &nbsp;·&nbsp; Windows 10 &amp; 11 &nbsp;·&nbsp; 72.7 MiB</p>
+    <p><strong>This beta is not digitally signed.</strong> Windows SmartScreen may show a warning. Check the ZIP against the SHA-256 below before opening it. If it differs, don’t run it.</p>
+    <details><summary>Verify SHA-256</summary><code id="hash">7f343fcc32b33bf56d2a13ec11b606ce1d39c67dabb979ba175c0312bf967895</code><button type="button" class="text-link" id="copy-hash">Copy checksum</button></details>
+    <p>Extract the entire ZIP to a writable folder, then open <strong>Lemma.exe</strong>. No installer required.</p>
+    <a class="button" href="https://github.com/sp3ctross/lemma/releases/download/v0.1.0-beta.1/Lemma_Windows_GlobalBeta_v0.1.0-beta.1.zip"><svg class="icon"><use href="#download"/></svg>Download ZIP</a>
+    <a class="text-link" href="https://github.com/sp3ctross/lemma/releases/tag/v0.1.0-beta.1">Release notes <svg class="icon"><use href="#out"/></svg></a>
+  </dialog>
+  <dialog id="viewer" aria-label="Product preview">
+    <button type="button" class="dismiss" aria-label="Close preview"><svg class="icon"><use href="#close"/></svg></button>
+    <video controls muted playsinline preload="none" poster="assets/poster.webp" aria-label="18-second demo of reading, recall, the AI Tutor and grading in Lemma" src="assets/lemma.mp4" aria-describedby="transcript"></video>
+    <p id="transcript" class="sr-only">Select the torus surface area formula in a geometry note. In review, try to recall it. Ask the optional AI Tutor for a hint. An example hint asks which two lengths to multiply. Press Space to reveal. The answer is four pi squared times R times r. Grade the answer for the next review.</p>
+    <img id="enlarged" alt="" hidden>
+  </dialog>
 </body>
 </html>

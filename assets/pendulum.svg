@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 345" fill="none" stroke="#1848c0" stroke-width="1.6">
+ <defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V5" stroke-width="2.6"/></pattern><pattern id="l" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0V4" stroke-width="1.6"/></pattern></defs>
+ <path d="M189 34H351V15H189Z" stroke="none" fill="url(#h)"/><path d="M185 34H355" stroke-width="3"/>
+ <path d="M88 182.8A235 235 0 0 0 452 182.8M94 189l13 2m-13-2 3 12m351-14-12 2m12-2-3 12"/>
+ <path d="M270 34V314M158 239l112-205L382 239M88 182.8 270 34" stroke-dasharray="6 5" stroke="#8197ca"/>
+ <g fill="#f1f6ff" stroke="#8197ca" stroke-dasharray="4 3"><circle cx="88" cy="182.8" r="23"/><circle cx="270" cy="269" r="23"/><circle cx="158" cy="239" r="23"/><circle cx="382" cy="239" r="23"/></g>
+ <path d="M270 34 452 182.8" stroke-width="3.8"/><circle cx="270" cy="34" r="6" fill="#1a2940"/><path d="M270 104A70 70 0 0 0 324 78M270 109A75 75 0 0 0 328 81"/>
+ <circle cx="452" cy="182.8" r="24" fill="#e3eeff" stroke-width="3"/><circle cx="452" cy="182.8" r="24" fill="url(#h)"/><path d="M471 169a24 24 0 0 1-39 28q38 4 39-28" fill="url(#l)"/>
+ <g fill="#122e7c" stroke="none" font-size="26" font-family="Georgia,serif" font-style="italic"><text x="303" y="125">θ</text><text x="371" y="101">L</text><text x="482" y="190">m</text></g>
+</svg>
