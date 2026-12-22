@@ -4,14 +4,14 @@
 
 [![A blue ink drawing of a torus beside the Lemma wordmark](assets/share.jpg)](https://sp3ctross.github.io/lemma/)
 
-[Try three sample cards](https://sp3ctross.github.io/lemma/) · [Watch the 18-second demo](https://sp3ctross.github.io/lemma/assets/lemma.mp4?v=paper2) · [See the app in action](https://sp3ctross.github.io/lemma/#how)
+[Try three sample cards](https://sp3ctross.github.io/lemma/) · [Watch the one-minute film](https://sp3ctross.github.io/lemma/assets/meet-lemma.mp4) · [See the app in action](https://sp3ctross.github.io/lemma/#how)
 
 The website’s example hints are scripted. The in-app AI Tutor is optional and requires your own provider. During review, Lemma withholds the stored answer from the tutor until you reveal it. Back up your entire local collection folder, including its SQLite database and media.
 
 - **Website & Download:** https://sp3ctross.github.io/lemma/
-- **Latest Beta Release:** https://github.com/sp3ctross/lemma/releases/tag/v0.1.0-beta.1
-- **Direct ZIP (`72.68 MB`, Windows 10/11 portable):** [Lemma_Windows_GlobalBeta_v0.1.0-beta.1.zip](https://github.com/sp3ctross/lemma/releases/download/v0.1.0-beta.1/Lemma_Windows_GlobalBeta_v0.1.0-beta.1.zip)
-- **SHA-256:** `7f343fcc32b33bf56d2a13ec11b606ce1d39c67dabb979ba175c0312bf967895`
+- **Latest Beta Release:** https://github.com/sp3ctross/lemma/releases/tag/v0.1.0-beta.2
+- **Direct ZIP (`72.8 MiB`, Windows 10/11 portable):** [Lemma_Windows_GlobalBeta_v0.1.0-beta.2.zip](https://github.com/sp3ctross/lemma/releases/download/v0.1.0-beta.2/Lemma_Windows_GlobalBeta_v0.1.0-beta.2.zip)
+- **SHA-256:** `6bc8488c5e3a8253d17b08c9731d5cccadf01b0b4dd6761fe32e2ef6dd91665a`
 
 > **Note on SmartScreen:** The beta `.exe` is currently **unsigned**, so Windows SmartScreen may show *"Windows protected your PC"* on first launch. Verify the SHA-256 above before running. Extract the whole ZIP before opening `Lemma.exe`.
 

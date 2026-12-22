@@ -1,9 +1,9 @@
 {
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "channel": "beta",
-  "title": "Lemma v0.1.0-beta.1 — Free Local-First STEM Study App (Windows)",
-  "changelog": "First English-first STEM public beta for Windows. Includes FSRS-6 spaced repetition, Incremental Reading (Alt+X / Alt+Z), built-in PDFium reader, offline LaTeX/MathML & code cards, Knowledge Vault, optional BYOK zero-spoiler AI tutor, 1-click export to Anki (.tsv) & Markdown (.md), and a 3-minute STEM starter collection. Zero account, zero telemetry, zero lock-in.",
-  "download_url": "https://github.com/sp3ctross/lemma/releases/download/v0.1.0-beta.1/Lemma_Windows_GlobalBeta_v0.1.0-beta.1.zip",
-  "sha256": "7f343fcc32b33bf56d2a13ec11b606ce1d39c67dabb979ba175c0312bf967895",
-  "size_bytes": 76212472
+  "title": "Lemma v0.1.0-beta.2 — Free Local-First STEM Study App (Windows)",
+  "changelog": "Python and SymPy exercises now run inside the portable app, and coding problems are judged there too. The interface is in English throughout, review messages are clearer, math containing \"<\" displays correctly, and the app opens completely even when the computer is busy. To update and keep your collections, follow the steps in the release notes: https://github.com/sp3ctross/lemma/releases/tag/v0.1.0-beta.2",
+  "download_url": "https://github.com/sp3ctross/lemma/releases/download/v0.1.0-beta.2/Lemma_Windows_GlobalBeta_v0.1.0-beta.2.zip",
+  "sha256": "6bc8488c5e3a8253d17b08c9731d5cccadf01b0b4dd6761fe32e2ef6dd91665a",
+  "size_bytes": 76358080
 }

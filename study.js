@@ -96,7 +96,7 @@ function openPreview(isMovie) {
   }
   viewer.showModal();
   if (isMovie) {
-    video.muted = true;
+
     video.play().catch(() => { /* The poster and play control remain available. */ });
   }
 }
@@ -116,10 +116,18 @@ document.querySelectorAll('dialog').forEach(dialog => {
 function intercept(selector, action) {
   document.querySelectorAll(selector).forEach(link => link.onclick = e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !viewer.showModal) return;
-    e.preventDefault(); action();
+    e.preventDefault(); action(link);
   });
 }
-intercept('[data-watch]', () => openPreview(true));
+const transcript = $('#transcript');
+const launch = { text: transcript.textContent, label: video.getAttribute('aria-label'), poster: video.poster };
+intercept('[data-watch]', link => {
+  video.poster = link.querySelector('img')?.src || launch.poster;
+  video.setAttribute('aria-label', link.dataset.label || launch.label);
+  transcript.textContent = link.dataset.caption || launch.text;
+  video.src = link.href;
+  openPreview(true);
+});
 intercept('[data-download]', () => $('#download-box').showModal());
 $('#copy-hash').onclick = async e => {
   const button = e.currentTarget;
