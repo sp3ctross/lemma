@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lemma — Local-First Study App for STEM Students</title>
+  <meta name="description" content="Free, local-first Windows study app for STEM students: turn lecture PDFs into Incremental Reading + FSRS-6 math and code flashcards. No subscription, no account, open SQLite.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%22250%22%20height%3D%22250%22%20rx%3D%2224%22%20fill%3D%22%230B1324%22%20stroke%3D%22%231E3252%22%20stroke-width%3D%226%22%2F%3E%3Cpath%20d%3D%22M%2034%2030%20L%20222%2030%20L%20222%2064%20L%2064%2064%20A%2064%2064%200%200%201%20128%20128%20A%2064%2064%200%200%201%2064%20192%20L%20222%20192%20L%20222%20226%20L%2034%20226%20L%2034%20156%20L%2064%20156%20A%2028%2028%200%200%200%2092%20128%20A%2028%2028%200%200%200%2064%20100%20L%2034%20100%20Z%22%20fill%3D%22%23F8FAFC%22%2F%3E%3Ccircle%20cx%3D%22186%22%20cy%3D%22128%22%20r%3D%2230%22%20fill%3D%22%2338BDF8%22%2F%3E%3C%2Fsvg%3E">
+  <style>
+    :root {
+      --bg: #070d19;
+      --surface: #0b1324;
+      --surface-2: #101b33;
+      --border: #1e3252;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --warn-bg: rgba(245, 158, 11, 0.08);
+      --warn-border: rgba(245, 158, 11, 0.32);
+      --warn-fg: #fde68a;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(900px 500px at 50% -120px, rgba(56, 189, 248, 0.14), transparent 70%), var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(30, 50, 82, 0.65);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--fg);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    nav { display: flex; gap: 18px; font-size: 14px; }
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--fg); text-decoration: none; }
+
+    .hero {
+      padding: 64px 0 40px;
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin: 0 auto 18px;
+      max-width: 780px;
+    }
+    .lead {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 30px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { background: var(--surface-2); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      color: #04101f;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 8px 0 10px;
+    }
+    .sha-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--muted);
+      overflow-x: auto;
+    }
+    .sha-copy {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--fg);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .sha-copy:hover { border-color: var(--accent); color: var(--accent); }
+    .smartscreen {
+      max-width: 660px;
+      margin: 16px auto 0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-fg);
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .demo-frame {
+      margin: 38px auto 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .demo-placeholder {
+      padding: 28px;
+      text-align: center;
+      max-width: 540px;
+    }
+    .demo-placeholder code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--accent);
+    }
+    .kbd-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .kbd-strip span {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    section { padding: 48px 0; }
+    h2 {
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .split {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .card li { margin-bottom: 6px; }
+    .waitlist-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(11, 19, 36, 0.95));
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+    .waitlist-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    footer {
+      padding: 28px 0 42px;
+      border-top: 1px solid rgba(30, 50, 82, 0.65);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="28" height="28" aria-hidden="true">
+          <rect x="3" y="3" width="250" height="250" rx="24" fill="#0B1324" stroke="#1E3252" stroke-width="6"/>
+          <path d="M 34 30 L 222 30 L 222 64 L 64 64 A 64 64 0 0 1 128 128 A 64 64 0 0 1 64 192 L 222 192 L 222 226 L 34 226 L 34 156 L 64 156 A 28 28 0 0 0 92 128 A 28 28 0 0 0 64 100 L 34 100 Z" fill="#F8FAFC"/>
+          <circle cx="186" cy="128" r="30" fill="#38BDF8"/>
+        </svg>
+        <span>Lemma</span>
+        <span class="badge">v0.1.0-beta.1</span>
+      </a>
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#limits">Limitations</a>
+        <a href="#waitlist">Mac / Linux</a>
+        <a href="https://github.com/sp3ctross/lemma/releases">Releases</a>
+        <a href="https://github.com/sp3ctross/lemma/issues">Feedback</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Turn lecture PDFs into lasting STEM mastery.</h1>
+        <p class="lead">
+          Free, local-first Windows study app for Engineering, Math, Physics, and CS students.
+          Incremental Reading + <strong>FSRS-6</strong> + offline LaTeX/MathML &amp; code cards.
+          No subscription, no account, open SQLite.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/sp3ctross/lemma/releases/download/v0.1.0-beta.1/Lemma_Windows_GlobalBeta_v0.1.0-beta.1.zip">
+            Download for Windows (.zip)
+          </a>
+          <a class="btn" href="#waitlist">On Mac or Linux? Join waitlist</a>
+        </div>
+
+        <p class="meta">Windows 10/11 (portable, no installer required) &middot; 72.7 MB &middot; Includes a 3-minute STEM starter collection</p>
+
+        <div>
+          <div class="sha-box">
+            <span>SHA-256: <strong id="sha-val">7f343fcc32b33bf56d2a13ec11b606ce1d39c67dabb979ba175c0312bf967895</strong></span>
+            <button type="button" class="sha-copy" id="sha-btn">Copy</button>
+          </div>
+        </div>
+
+        <p class="smartscreen">
+          <strong>SmartScreen note:</strong> Lemma is currently <strong>unsigned</strong> during beta, so Windows may display
+          <em>"Windows protected your PC"</em> on first run (click <em>More info &rarr; Run anyway</em> after verifying the SHA-256 above).
+          A signed / Microsoft Store (MSIX) build will follow once the beta validates real retention.
+        </p>
+
+        <div class="demo-frame" aria-label="15-second workflow preview">
+          <!-- Replace this placeholder with your recorded 15s clip:
+          <video src="assets/demo.mp4" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;"></video>
+          -->
+          <div class="demo-placeholder">
+            <h3 style="margin:0 0 8px;">3-Step Desk Workflow</h3>
+            <p style="margin:0;color:var(--muted);font-size:14.5px;">
+              Open a dense lecture PDF or textbook &rarr; press <code>Alt+X</code> to extract a passage or
+              <code>Alt+Z</code> to create a cloze card &rarr; press <code>Ctrl+L</code> to review with FSRS-6
+              and offline MathML.
+            </p>
+            <div class="kbd-strip">
+              <span><code>Ctrl+Alt+B</code> PDF / EPUB</span>
+              <span><code>Alt+X</code> Extract</span>
+              <span><code>Alt+Z</code> Cloze</span>
+              <span><code>Ctrl+L</code> Review</span>
+              <span><code>F6</code> FSRS Metrics</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>Built for desk study, not memorizing trivia on a bus</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Incremental Reading + PDFium</h3>
+            <p>
+              Read heavy PDFs, EPUBs, and Markdown files side-by-side without copying across three apps.
+              Extract key passages with <code>Alt+X</code> and create clozes with <code>Alt+Z</code> directly in context.
+            </p>
+          </div>
+          <div class="card">
+            <h3>FSRS-6 + Offline Math &amp; Code</h3>
+            <p>
+              4-grade spaced repetition (Again / Hard / Good / Easy) tuned with FSRS-6.
+              Inline and display LaTeX render offline as native MathML, alongside syntax-highlighted code blocks,
+              chain proof clozes, and a built-in coding workbench.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Zero Lock-In &amp; Optional AI</h3>
+            <p>
+              Every collection is a single local SQLite file (<code>.lemma/collection.db</code>) with zero telemetry.
+              Import <code>.apkg</code> / <code>.ipynb</code> / Obsidian folders, and export anytime to
+              <strong>Anki (.tsv)</strong> or <strong>Markdown (.md)</strong>. AI tutor is 100% opt-in (BYOK, zero-spoiler).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="limits">
+        <div class="split">
+          <div class="card">
+            <h3>What is <em>not</em> in v0.1 beta</h3>
+            <ul>
+              <li><strong>Windows-only:</strong> macOS and Linux are not packaged yet.</li>
+              <li><strong>No mobile app or cloud sync:</strong> designed around local desktop folders and big PDFs.</li>
+              <li><strong>Unsigned binary:</strong> SmartScreen warning appears until MSIX / code signing is added.</li>
+              <li><strong>Bring-your-own-key AI:</strong> no bundled AI credits; use your own API key (or leave AI off).</li>
+            </ul>
+          </div>
+
+          <div class="card waitlist-card" id="waitlist">
+            <h3>On macOS or Linux?</h3>
+            <p>
+              I'm tracking cross-platform demand before investing in macOS/Linux builds.
+              Leave your platform below (takes 10 seconds) and I'll ping you only when a build is ready.
+            </p>
+            <div class="waitlist-actions">
+              <!-- Replace WAITLIST_FORM_URL below with your Tally / Google Form / Formspree link -->
+              <a class="btn btn-primary" id="waitlist-btn" href="https://github.com/sp3ctross/lemma/issues/new?title=Mac%2FLinux+waitlist&body=Platform%3A+macOS+%2F+Linux%0AMajor%2FField%3A+">
+                Request Mac / Linux build
+              </a>
+              <a class="btn" href="https://github.com/sp3ctross/lemma/issues">Report a bug / feedback</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Lemma &middot; Free public beta &middot; Local-first SQLite</span>
+      <span>
+        <a href="https://github.com/sp3ctross/lemma/releases">All releases</a> &middot;
+        <a href="https://github.com/sp3ctross/lemma">GitHub</a> &middot;
+        <a href="https://raw.githubusercontent.com/sp3ctross/lemma/main/latest.json">latest.json</a>
+      </span>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("sha-btn");
+      var val = document.getElementById("sha-val");
+      if (btn && val && navigator.clipboard) {
+        btn.addEventListener("click", function () {
+          navigator.clipboard.writeText(val.textContent.trim()).then(function () {
+            btn.textContent = "Copied";
+            setTimeout(function () { btn.textContent = "Copy"; }, 1600);
+          }).catch(function () {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
