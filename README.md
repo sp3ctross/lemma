@@ -4,7 +4,7 @@
 
 [![A blue ink drawing of a torus beside the Lemma wordmark](assets/share.jpg)](https://sp3ctross.github.io/lemma/)
 
-[Try three sample cards](https://sp3ctross.github.io/lemma/) · [Watch the 18-second demo](https://sp3ctross.github.io/lemma/assets/lemma.mp4) · [See the app in action](https://sp3ctross.github.io/lemma/#how)
+[Try three sample cards](https://sp3ctross.github.io/lemma/) · [Watch the 18-second demo](https://sp3ctross.github.io/lemma/assets/lemma.mp4?v=paper2) · [See the app in action](https://sp3ctross.github.io/lemma/#how)
 
 The website’s example hints are scripted. The in-app AI Tutor is optional and requires your own provider. During review, Lemma withholds the stored answer from the tutor until you reveal it. Back up your entire local collection folder, including its SQLite database and media.
 

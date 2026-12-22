@@ -79,7 +79,7 @@ const screenShot = $('#screen');
 steps.forEach((step, index) => {
   step.onclick = () => {
     steps.forEach(s => s.setAttribute('aria-pressed', String(s === step)));
-    screenShot.src = `assets/${step.dataset.view}.webp`;
+    screenShot.src = `assets/${step.dataset.view}.webp?v=paper2`;
     screenShot.alt = shots[index][1];
     $('#legend').textContent = `Fig. ${index+1}   ${shots[index][0]}`;
   };
